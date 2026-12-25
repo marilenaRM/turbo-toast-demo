@@ -30,8 +30,8 @@ seeded on first load — delete it to reset the demo. If you edit anything under
 To run the demo against a local checkout of the bundle, cloned next to it:
 
 ```bash
-composer config repositories.bundle '{"type": "path", "url": "../turbo-toast-bundle", "options": {"versions": {"marilenarm/turbo-toast-bundle": "0.5.x-dev"}}}'
-composer require 'marilenarm/turbo-toast-bundle:0.5.x-dev'
+composer config repositories.bundle '{"type": "path", "url": "../turbo-toast-bundle", "options": {"versions": {"marilenarm/turbo-toast-bundle": "0.6.x-dev"}}}'
+composer require 'marilenarm/turbo-toast-bundle:0.6.x-dev'
 ```
 
 Do not commit the resulting `composer.json`, `composer.lock` and `symfony.lock`.

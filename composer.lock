@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1fb2ef0465feaa5c03f92c0be339e5f8",
+    "content-hash": "6609323b8d639b5198c9f08d833de42f",
     "packages": [
         {
             "name": "composer/semver",
@@ -85,16 +85,16 @@
         },
         {
             "name": "marilenarm/turbo-toast-bundle",
-            "version": "v0.5.0",
+            "version": "v0.6.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/marilenaRM/turbo-toast-bundle.git",
-                "reference": "69f8dd3765be16d77e8ef148f011be1415114e47"
+                "reference": "cf7793a5ac64b2bcaf19e61ade7f8f966cbccf5a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/marilenaRM/turbo-toast-bundle/zipball/69f8dd3765be16d77e8ef148f011be1415114e47",
-                "reference": "69f8dd3765be16d77e8ef148f011be1415114e47",
+                "url": "https://api.github.com/repos/marilenaRM/turbo-toast-bundle/zipball/cf7793a5ac64b2bcaf19e61ade7f8f966cbccf5a",
+                "reference": "cf7793a5ac64b2bcaf19e61ade7f8f966cbccf5a",
                 "shasum": ""
             },
             "require": {
@@ -160,7 +160,7 @@
                     "type": "ko-fi"
                 }
             ],
-            "time": "2026-12-25T11:13:32+00:00"
+            "time": "2026-12-25T11:54:51+00:00"
         },
         {
             "name": "monolog/monolog",
