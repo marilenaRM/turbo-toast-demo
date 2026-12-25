@@ -1,9 +1,4 @@
 # Dev setup for the turbo-toast demo.
-#
-# The demo depends on marilenarm/turbo-toast-bundle through a Composer *path*
-# repository (`../TurboToastBundle`), which is not on Packagist. So the sibling
-# bundle checkout is bind-mounted alongside the app, exactly like the
-# "clone both side by side" model the README already documents.
 services:
   app:
     build: .
@@ -11,15 +6,12 @@ services:
       - "8000:80"
     volumes:
       - .:/app
-      # composer.json requires the bundle via `../TurboToastBundle`; from /app
-      # that path resolves to /TurboToastBundle, so mount the sibling there.
-      - ../TurboToastBundle:/TurboToastBundle
-      # Container-owned vendor/ so host-built symlinks don't leak into the image.
+      # Container-owned vendor/, independent from the host's.
       - vendor:/app/vendor
     environment:
       APP_ENV: dev
-    # The path-repo bundle can't be pre-installed at build time, so install on
-    # first boot (cached in the vendor volume afterwards), then serve.
+    # The source is bind-mounted, so install on first boot (cached in the vendor
+    # volume afterwards), then serve.
     command: >
       sh -c "composer install --no-interaction --prefer-dist &&
              exec frankenphp run --config /etc/frankenphp/Caddyfile"
@@ -33,7 +25,6 @@ services:
     profiles: ["e2e"]
     volumes:
       - .:/app
-      - ../TurboToastBundle:/TurboToastBundle
       - vendor-e2e:/app/vendor
       - var-e2e:/app/var
       - ms-playwright:/root/.cache/ms-playwright

@@ -10,15 +10,12 @@ hardening proof — is published via GitHub Pages:
 
 ## Setup
 
-Requirements: PHP >= 8.3, Composer, and the bundle source checked out as a
-**sibling** of this project (the composer `path` repository points at
-`../TurboToastBundle`).
+Requirements: PHP >= 8.3 and Composer.
 
 ```bash
-git clone <this-repo> turbo-toast-demo
-git clone https://github.com/marilenaRM/turbo-toast-bundle TurboToastBundle
+git clone https://github.com/marilenaRM/turbo-toast-demo
 cd turbo-toast-demo
-composer install            # symlinks marilenarm/turbo-toast-bundle from ../TurboToastBundle
+composer install
 php bin/console asset-map:compile   # required with php -S (no AssetMapper dev middleware)
 php -S localhost:8000 -t public
 # or, with the Symfony CLI (serves assets without compiling): symfony server:start
@@ -28,17 +25,19 @@ Open <http://localhost:8000/>. Task storage is a JSON file (`var/tasks.json`),
 seeded on first load — delete it to reset the demo. If you edit anything under
 `assets/`, re-run `asset-map:compile`.
 
-> **Gotcha:** the bundle ships no `symfony-ux` keyword, so Flex cannot sync its
-> Stimulus controllers — they are wired by hand in `assets/controllers.json`
-> with explicit `name` overrides. A `composer require`/`update` re-runs the UX
-> synchronizer and silently drops those entries; toasts then render but never
-> connect (no auto-dismiss, no cookie consumption, and curl can't see it).
-> Restore them with `git checkout -- assets/controllers.json` — the Playwright
-> suite below is what catches this regression.
+### Working on the bundle
+
+To run the demo against a local checkout of the bundle, cloned next to it:
+
+```bash
+composer config repositories.bundle '{"type": "path", "url": "../turbo-toast-bundle", "options": {"versions": {"marilenarm/turbo-toast-bundle": "0.5.x-dev"}}}'
+composer require 'marilenarm/turbo-toast-bundle:0.5.x-dev'
+```
+
+Do not commit the resulting `composer.json`, `composer.lock` and `symfony.lock`.
 
 ### With Docker
 
-Same prerequisite — the bundle checked out as a sibling `../TurboToastBundle`.
 The container serves the app with [FrankenPHP](https://frankenphp.dev/), which
 serves AssetMapper assets directly, so **no `asset-map:compile` step** is
 needed.
@@ -47,10 +46,8 @@ needed.
 docker compose up --build
 ```
 
-Open <http://localhost:8000/>. The sibling bundle is bind-mounted at
-`/TurboToastBundle` (where the `../TurboToastBundle` path repository resolves
-from `/app`), Composer dependencies install on first boot into a named volume,
-and `var/tasks.json` lives on the bind-mounted source. Still session-free: no
+Open <http://localhost:8000/>. Composer dependencies install on first boot into a
+named volume, and `var/tasks.json` lives on the bind-mounted source. Still session-free: no
 `PHPSESSID` on any response from the container either.
 
 ## The golden rule: no session, ever

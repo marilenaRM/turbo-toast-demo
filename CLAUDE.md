@@ -5,8 +5,7 @@ notifications for Symfony that keep pages HTTP-cacheable.
 
 ## Context
 
-- The bundle source lives at `../TurboToastBundle` (installed via composer
-  `path` repository, symlinked, `@dev`). Its README and `docs/hardening.md`
+- The bundle is installed from Packagist. Its README and `docs/hardening.md`
   are the reference for every behavior this demo illustrates.
 - The work plan is `BACKLOG.md` — implement the US in order (US-001 → US-008).
   Each US has acceptance criteria; verify them before moving on.
