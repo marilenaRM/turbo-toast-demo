@@ -959,6 +959,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     default_delay?: int|Param, // Auto-dismiss delay in milliseconds (0 disables it). // Default: 5000
  *     stream_template?: scalar|Param|null, // Twig template rendering the turbo-stream payload. // Default: "@MarilenaRMTurboToast/toast.stream.html.twig"
  *     cookie_name?: scalar|Param|null, // Name of the short-lived cookie transporting deferred toasts across redirects. // Default: "turbo_toast"
+ *     cookie_lifetime?: int|Param, // Seconds a deferred toast waits for the next page load (0 keeps it until the browser closes). // Default: 60
  * }
  * @psalm-type PlaywrightConfig = array{
  *     enabled?: bool|Param, // Enable Playwright Symfony integration // Default: true

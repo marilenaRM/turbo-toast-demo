@@ -4,3 +4,4 @@ marilena_rm_turbo_toast:
     default_delay: 5000
     stream_template: '@MarilenaRMTurboToast/toast.stream.html.twig'
     cookie_name: turbo_toast
+    cookie_lifetime: 60
