@@ -695,17 +695,13 @@
       <div class="section__head">
         <span class="eyebrow">Run the demo</span>
         <h2>Clone it and check the cookies yourself.</h2>
-        <p>The demo pulls the bundle from a sibling checkout through a Composer <code>path</code>
-           repository, so both clones have to sit side by side.</p>
+        <p>Composer installs the bundle from Packagist: one clone is all you need.</p>
       </div>
 
       <div class="start">
         <div class="term">
           <div class="term__bar" aria-hidden="true"><i></i><i></i><i></i></div>
-<pre><span class="cm"># the demo and the bundle live side by side</span>
-<span class="p">$</span> git clone …/turbo-toast-demo <span class="st">turbo-toast-demo</span>
-<span class="p">$</span> git clone …/turbo-toast-bundle <span class="st">TurboToastBundle</span>
-
+<pre><span class="p">$</span> git clone …/turbo-toast-demo <span class="st">turbo-toast-demo</span>
 <span class="p">$</span> cd turbo-toast-demo
 <span class="p">$</span> composer install
 <span class="p">$</span> php bin/console asset-map:compile

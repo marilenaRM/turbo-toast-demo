@@ -1,9 +1,7 @@
 # syntax=docker/dockerfile:1
 
-# Dev image for the turbo-toast demo. The application source and the sibling
-# bundle are bind-mounted by compose.yaml; Composer dependencies are installed
-# at container start, because the bundle is a local Composer *path* repository
-# (`../TurboToastBundle`), not a Packagist package that could be baked in.
+# Dev image for the turbo-toast demo. The application source is bind-mounted by
+# compose.yaml; Composer dependencies are installed at container start.
 FROM dunglas/frankenphp:1-php8.3
 
 # ctype + iconv are bundled in the base image; add intl/opcache (Symfony) and

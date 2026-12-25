@@ -1,5 +1,15 @@
 {
     "controllers": {
+        "@marilenarm/turbo-toast-bundle": {
+            "toast": {
+                "enabled": true,
+                "fetch": "eager"
+            },
+            "toast-container": {
+                "enabled": true,
+                "fetch": "eager"
+            }
+        },
         "@symfony/ux-turbo": {
             "turbo-core": {
                 "enabled": true,
@@ -8,18 +18,6 @@
             "mercure-turbo-stream": {
                 "enabled": false,
                 "fetch": "eager"
-            }
-        },
-        "@marilenarm/turbo-toast-bundle": {
-            "toast": {
-                "enabled": true,
-                "fetch": "eager",
-                "name": "marilenarm/turbo-toast/toast"
-            },
-            "toast-container": {
-                "enabled": true,
-                "fetch": "eager",
-                "name": "marilenarm/turbo-toast/toast-container"
             }
         }
     },

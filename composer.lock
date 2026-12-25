@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "06fb7e28d5d2edb062443f74dcc8fdfe",
+    "content-hash": "1fb2ef0465feaa5c03f92c0be339e5f8",
     "packages": [
         {
             "name": "composer/semver",
@@ -85,29 +85,36 @@
         },
         {
             "name": "marilenarm/turbo-toast-bundle",
-            "version": "dev-main",
+            "version": "v0.5.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/marilenaRM/turbo-toast-bundle.git",
+                "reference": "69f8dd3765be16d77e8ef148f011be1415114e47"
+            },
             "dist": {
-                "type": "path",
-                "url": "../TurboToastBundle",
-                "reference": "c113e20c1c774650358aea6782928b1fb768310f"
+                "type": "zip",
+                "url": "https://api.github.com/repos/marilenaRM/turbo-toast-bundle/zipball/69f8dd3765be16d77e8ef148f011be1415114e47",
+                "reference": "69f8dd3765be16d77e8ef148f011be1415114e47",
+                "shasum": ""
             },
             "require": {
                 "php": ">=8.3",
                 "psr/log": "^3.0",
-                "symfony/config": "^7.0",
-                "symfony/dependency-injection": "^7.0",
-                "symfony/event-dispatcher": "^7.0",
-                "symfony/http-foundation": "^7.0",
-                "symfony/http-kernel": "^7.0",
+                "symfony/config": "^6.4 || ^7.0 || ^8.0",
+                "symfony/dependency-injection": "^6.4 || ^7.0 || ^8.0",
+                "symfony/event-dispatcher": "^6.4 || ^7.0 || ^8.0",
+                "symfony/http-foundation": "^6.4 || ^7.0 || ^8.0",
+                "symfony/http-kernel": "^6.4 || ^7.0 || ^8.0",
                 "symfony/service-contracts": "^3.5",
-                "symfony/stimulus-bundle": "^2.13",
-                "symfony/ux-turbo": "^2.13",
+                "symfony/stimulus-bundle": "^2.13 || ^3.0",
+                "symfony/ux-turbo": "^2.13 || ^3.0",
                 "twig/twig": "^3.0"
             },
             "require-dev": {
                 "phpunit/phpunit": "^11.0",
-                "symfony/framework-bundle": "^7.0",
-                "symfony/twig-bundle": "^7.0",
+                "symfony/asset-mapper": "^6.4 || ^7.0 || ^8.0",
+                "symfony/framework-bundle": "^6.4 || ^7.0 || ^8.0",
+                "symfony/twig-bundle": "^6.4 || ^7.0 || ^8.0",
                 "vincentlanglet/twig-cs-fixer": "^4.0"
             },
             "type": "symfony-bundle",
@@ -116,22 +123,7 @@
                     "MarilenaRM\\TurboToastBundle\\": "src/"
                 }
             },
-            "autoload-dev": {
-                "psr-4": {
-                    "MarilenaRM\\TurboToastBundle\\Tests\\": "tests/"
-                }
-            },
-            "scripts": {
-                "test": [
-                    "phpunit"
-                ],
-                "lint:twig": [
-                    "twig-cs-fixer lint"
-                ],
-                "lint:twig:fix": [
-                    "twig-cs-fixer lint --fix"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -143,6 +135,7 @@
                 }
             ],
             "description": "Session-free flash/toast notifications for Symfony that keep your pages HTTP-cacheable, via Turbo Streams and a cookie transport.",
+            "homepage": "https://marilenarm.github.io/turbo-toast-bundle/",
             "keywords": [
                 "bundle",
                 "flash",
@@ -152,19 +145,22 @@
                 "stateless",
                 "stimulus",
                 "symfony",
+                "symfony-ux",
                 "toast",
                 "turbo"
             ],
+            "support": {
+                "docs": "https://marilenarm.github.io/turbo-toast-bundle/",
+                "issues": "https://github.com/marilenaRM/turbo-toast-bundle/issues",
+                "source": "https://github.com/marilenaRM/turbo-toast-bundle"
+            },
             "funding": [
                 {
-                    "type": "ko-fi",
-                    "url": "https://ko-fi.com/marilenarm"
+                    "url": "https://ko-fi.com/marilenarm",
+                    "type": "ko-fi"
                 }
             ],
-            "transport-options": {
-                "symlink": true,
-                "relative": true
-            }
+            "time": "2026-12-25T11:13:32+00:00"
         },
         {
             "name": "monolog/monolog",
@@ -6357,9 +6353,7 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "marilenarm/turbo-toast-bundle": 20
-    },
+    "stability-flags": {},
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
